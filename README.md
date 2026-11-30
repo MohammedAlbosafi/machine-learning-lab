@@ -59,6 +59,16 @@ python -m digit_recognition.tune --output reports/digits/tuning.json
 
 The report records every configuration's mean and standard deviation of validation accuracy, the best settings per model, and the selected model. Scaling is fitted within each fold. The held-out test set is not scored, and the selected estimator is not refitted during the search.
 
+## Validation error analysis
+
+Inspect out-of-fold predictions for a fixed RBF SVM (C=1, gamma=scale):
+
+```sh
+python -m digit_recognition.error_analysis --output reports/digits/errors.json
+```
+
+The report includes a confusion matrix (actual labels as rows, predicted labels as columns), per-class precision, recall and F1, and ranked misclassifications. Each training sample is predicted by a pipeline fitted without that sample. These are exploratory validation results, not an independent estimate after hyperparameter selection. The held-out test partition is not scored.
+
 ## Project layout
 
 - `src/digit_recognition/` contains the Python package.
