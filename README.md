@@ -69,6 +69,16 @@ python -m digit_recognition.error_analysis --output reports/digits/errors.json
 
 The report includes a confusion matrix (actual labels as rows, predicted labels as columns), per-class precision, recall and F1, and ranked misclassifications. Each training sample is predicted by a pipeline fitted without that sample. These are exploratory validation results, not an independent estimate after hyperparameter selection. The held-out test partition is not scored.
 
+## Held-out evaluation
+
+Refit the fixed RBF SVM on the training partition and evaluate it on the reserved test partition:
+
+```sh
+python -m digit_recognition.evaluate --output reports/digits/evaluation.json
+```
+
+The report includes test accuracy, per-class metrics, confusion counts, model settings and partition sizes. Do not use these test results to select hyperparameters.
+
 ## Project layout
 
 - `src/digit_recognition/` contains the Python package.
