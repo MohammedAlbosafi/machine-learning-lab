@@ -79,6 +79,16 @@ python -m digit_recognition.evaluate --output reports/digits/evaluation.json
 
 The report includes test accuracy, per-class metrics, confusion counts, model settings and partition sizes. Do not use these test results to select hyperparameters.
 
+## Model persistence
+
+Train the selected pipeline on the training partition and save it locally:
+
+```sh
+python -m digit_recognition.serialize --output artifacts/digits
+```
+
+The command writes `model.joblib` and `metadata.json`, replacing existing files with those names. The artifact includes preprocessing and the fitted classifier. Metadata records the configuration and dependency versions. Use matching dependency versions when loading the model, and never load joblib artifacts from untrusted sources. The test partition is not scored during serialization.
+
 ## Project layout
 
 - `src/digit_recognition/` contains the Python package.
