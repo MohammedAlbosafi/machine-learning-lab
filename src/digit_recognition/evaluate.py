@@ -3,9 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
-from sklearn.svm import SVC
+from digit_recognition.model import build_model, model_params
 
 from digit_recognition.split import load_digit_split
 from digit_recognition.error_analysis import summarize_errors
@@ -13,8 +11,8 @@ from digit_recognition.error_analysis import summarize_errors
 
 def evaluate_model():
     split = load_digit_split(random_state=42)
-    params = {"C": 1, "gamma": "scale", "kernel": "rbf"}
-    model = make_pipeline(StandardScaler(), SVC(**params))
+    params = model_params()
+    model = build_model()
     model.fit(split.X_train, split.y_train)
     predictions = model.predict(split.X_test)
     return {
