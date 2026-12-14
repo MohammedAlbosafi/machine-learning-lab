@@ -89,6 +89,22 @@ python -m digit_recognition.serialize --output artifacts/digits
 
 The command writes `model.joblib` and `metadata.json`, replacing existing files with those names. The artifact includes preprocessing and the fitted classifier. Metadata records the configuration and dependency versions. Use matching dependency versions when loading the model, and never load joblib artifacts from untrusted sources. The test partition is not scored during serialization.
 
+## Digit prediction
+
+After generating the model artifact, run inference using a sample from the training partition:
+
+```python
+import joblib
+from digit_recognition.predict import predict_digit
+from digit_recognition.split import load_digit_split
+
+model = joblib.load("artifacts/digits/model.joblib")
+pixels = load_digit_split().X_train[0]
+print(predict_digit(model, pixels))
+```
+
+The interface accepts a flat sequence of 64 real numerical intensities between 0 and 16 and returns an integer digit. It rejects invalid dimensions, non-finite values, strings and booleans. Arbitrary photographs require additional preprocessing. Load only trusted model artifacts.
+
 ## Project layout
 
 - `src/digit_recognition/` contains the Python package.
